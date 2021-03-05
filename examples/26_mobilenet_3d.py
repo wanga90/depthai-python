@@ -32,13 +32,14 @@ pipeline = dai.Pipeline()
 colorCam = pipeline.createColorCamera()
 colorCam.setPreviewSize(300, 300)
 colorCam.setInterleaved(False)
+colorCam.setPreviewKeepAspectRatio(False)
 
 # Define a neural network that will make predictions based on the source frames
 detectionNetwork = pipeline.createMobileNetDetectionNetworkDepth()
 detectionNetwork.setConfidenceThreshold(0.5)
 detectionNetwork.setBlobPath(mobilenet_path)
 detectionNetwork.input.setBlocking(False)
-detectionNetwork.setBoundingBoxScaleFactor(0.5)
+detectionNetwork.setBoundingBoxScaleFactor(0.7)
 detectionNetwork.setDepthLowerThresholdLimit(100)
 detectionNetwork.setDepthUpperThresholdLimit(5000)
 
@@ -76,7 +77,7 @@ stereo.setConfidenceThreshold(255)
 monoLeft.out.link(stereo.left)
 monoRight.out.link(stereo.right)
 
-stereo.depth.link(detectionNetwork.depthInput)
+stereo.depth.link(detectionNetwork.inputDepth)
 stereo.depth.link(xoutDepth.input)
 
 # Pipeline defined, now the device is connected to
