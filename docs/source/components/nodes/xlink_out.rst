@@ -1,5 +1,5 @@
-XLinkOut node
-=============
+XLink Out node
+==============
 
 ImageManip node can be used to crop, rotate rectangle area or perform various image transforms: rotate, mirror, flip, perspective transform.
 
@@ -59,12 +59,10 @@ different streams with their different data formats (color cam, depth) would be 
 Examples of functionality
 #########################
 
+- :ref:`01 - RGB Preview`
 - :ref:`09 - Mono & MobilenetSSD`
 - :ref:`10 - Mono & MobilenetSSD & Encoding`
-- :ref:`11 - RGB & Encoding & Mono & MobilenetSSD`
-- :ref:`12 - RGB Encoding & Mono with MobilenetSSD & Depth`
-- :ref:`14 - Color Camera Control`
-- :ref:`26.2 - MONO & MobilenetSSD with spatial data`
+
 
 Reference
 #########

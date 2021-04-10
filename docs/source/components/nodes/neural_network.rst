@@ -1,5 +1,5 @@
-NeuralNetwork node
-==================
+Neural Network node
+===================
 
 Runs a neural inference on input data.
 
