@@ -54,7 +54,7 @@ with dai.Device(pipeline) as device:
 
         frame = inFrame.getCvFrame()
 
-        aprilTagData = aprilTagQueue.get().getAprilTag()
+        aprilTagData = aprilTagQueue.get().aprilTags
         for aprilTag in aprilTagData:
             xmin = int(aprilTag.p.x)
             ymin = int(aprilTag.p.y)
